@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAssist - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+                <h1 style="color: black;">AgroAssist</h1>
+              </div>
+          <nav class="desktop-nav">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+              <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                  <li><a href="equipment.html">Equipment Rental</a></li>
+                  <li><a href="loans.html">Loan Assistance</a></li>
+                  <li><a href="subscription.html">Crop Plans</a></li>
+                  <li><a href="market-news.html">Market News</a></li>
+                </ul>
+              </li>
+              <li><a href="subscription.html">Subscription Plans</a></li>
+              <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Resources <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown-menu">
+                  <li><a href="weather.html">Weather Forecasts</a></li>
+                  <li><a href="community.html">Community Forum</a></li>
+                  <li><a href="library.html">Resource Library</a></li>
+                </ul>
+              </li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+          <button class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </header>
+
+    <main>
+        <h2>Messages</h2>
+        <div id="messages-container"></div>
+    </main>
+
+    <footer>
+        <p>© 2025 AgroAssist. All rights reserved.</p>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

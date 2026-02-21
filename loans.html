@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAssist - Agricultural Loan Assistance</title>
+    <link rel="stylesheet" href="loans.css">
+    <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="market-news.html">Market News</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html">Weather Forecasts</a></li>
+              <li><a href="community.html">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+    <div class="hero">
+        <h1 class="orbitron">Agricultural Loan Assistance</h1>
+        <p>Access affordable financing options tailored to your farming needs</p>
+        <a href="#calculator" class="btn btn-primary">Calculate Your Loan</a>
+    </div>
+
+    <div id="calculator" class="calculator">
+        <h2 class="orbitron" style="text-align: center; margin-bottom: 2rem;">Loan Calculator</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Estimate your monthly payments and total interest</p>
+        
+        <div class="calculator-grid">
+            <div class="calculator-inputs">
+                <div class="input-group">
+                    <label>Loan Type</label>
+                    <select id="loanType">
+                        <option value="equipment">Equipment Loan</option>
+                        <option value="crop">Crop Loan</option>
+                        <option value="land">Land Purchase Loan</option>
+                        <option value="irrigation">Irrigation Loan</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" min="10000" step="10000">
+                </div>
+
+                <div class="input-group">
+                    <label>Interest Rate (%)</label>
+                    <input type="number" id="interestRate" value="8.5" disabled>
+                </div>
+
+                <div class="input-group">
+                    <label>Loan Term (Years)</label>
+                    <input type="number" id="loanTerm" min="1" max="15">
+                </div>
+
+                <button id="calculateBtn" class="btn btn-primary" style="width: 100%;">Calculate</button>
+            </div>
+
+            <div class="calculator-results">
+                <div id="results" style="display: none;">
+                    <div class="result-card">
+                        <h3>Monthly Payment</h3>
+                        <div class="amount" id="monthlyPayment">₹0</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Total Interest</h3>
+                        <div class="amount" id="totalInterest">₹0</div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>Total Payment</h3>
+                        <div class="amount" id="totalPayment">₹0</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="viewScheduleBtn" class="btn btn-outline">View Amortization Schedule</button>
+                        <button id="applyLoanBtn" class="btn btn-primary">Apply for Loan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="amortizationSchedule" style="display: none; margin-top: 2rem;">
+            <h3 class="orbitron" style="margin-bottom: 1rem;">Amortization Schedule</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f0fff4;">
+                            <th style="padding: 1rem; text-align: left;">Month</th>
+                            <th style="padding: 1rem; text-align: left;">Payment</th>
+                            <th style="padding: 1rem; text-align: left;">Principal</th>
+                            <th style="padding: 1rem; text-align: left;">Interest</th>
+                            <th style="padding: 1rem; text-align: left;">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="referralModal" class="modal">
+        <div class="modal-content" style="text-align: center; padding: 2.5rem;">
+            <div style="margin-bottom: 1.5rem;">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" fill="#22C55E" opacity="0.2"/>
+                    <path d="M16 9L10.5 15L8 12.5" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h3 class="orbitron" style="color: #22C55E; margin-bottom: 1rem;">Loan Approved Successfully!</h3>
+            <p style="margin-bottom: 1.5rem; color: #666; font-size: 1.1rem;">
+                Congratulations! Your loan application has been approved.
+            </p>
+            <div style="background: #f0fff4; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <p style="margin-bottom: 0.5rem; color: #666;">Your Referral Code:</p>
+                <div id="referralCode" style="font-size: 1.8rem; font-weight: bold; color: #22C55E;"></div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button id="downloadReceiptBtn" class="btn btn-primary" style="padding: 0.75rem 2rem;">
+                    <i class="fas fa-download" style="margin-right: 8px;"></i> Download Receipt
+                </button>
+                <button id="closeModalBtn" class="btn btn-outline" style="padding: 0.75rem 2rem;">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loan Application Process Section -->
+    <div class="loan-application-process">
+        <h2 class="orbitron" style="text-align: center;">Loan Application Process</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 3rem;">Simple steps to get your agricultural loan</p>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Calculate & Choose</h3>
+                <p>Use our loan calculator to determine the best loan option for your needs.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Apply Online</h3>
+                <p>Fill out our simple online application form with your details and requirements.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Document Submission</h3>
+                <p>Upload the required documents to verify your identity and farming operations.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Application Review</h3>
+                <p>Our team will review your application and documents within 2-3 business days.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h3>Loan Approval</h3>
+                <p>Once approved, you'll receive the loan agreement for review and signature.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">6</div>
+                <h3>Disbursement</h3>
+                <p>The loan amount will be disbursed to your bank account within 24-48 hours.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="logo orbitron" style="margin-bottom: 1rem;">AgroAssist</div>
+                <p style="color: #666; margin-bottom: 1rem;">Empowering farmers with technology, information, and resources to enhance productivity and sustainability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Equipment Rental</a></li>
+                    <li><a href="#">Loan Assistance</a></li>
+                    <li><a href="#">Crop Plans</a></li>
+                    <li><a href="#">Marketplace</a></li>
+                    <li><a href="#">Insurance Assistance</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Weather Forecasts</a></li>
+                    <li><a href="#">Community Forum</a></li>
+                    <li><a href="#">Resource Library</a></li>
+                    <li><a href="#">Training & Workshops</a></li>
+                    <li><a href="#">Local Suppliers</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>123 Agriculture Road,</li>
+                    <li>Farmington, Rural State</li>
+                    <li>54321</li>
+                    <li>+1 (234) 567-890</li>
+                    <li>info@agroassist.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 AgroAssist. All rights reserved.</p>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#" style="color: #22c55e; text-decoration: none;">Terms of Service</a>
+                <a href="#" style="color: #22c55e; text-decoration: none;">Privacy Policy</a>
+                <a href="#" style="color: #22c55e; text-decoration: none;">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="loans.js"></script>
+</body>
+</html>

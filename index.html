@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroAssist - Empowering Farmers</title>
+  <link rel="stylesheet" href="styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="market-news.html">Market News</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html">Weather Forecasts</a></li>
+              <li><a href="community.html">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+              <li><a href="training.html">Training & Workshops</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="equipment.html">Equipment Rental</a></li>
+      <li><a href="loans.html">Loan Assistance</a></li>
+      <li><a href="subscription.html">Crop Plans</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="weather.html">Weather</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="auth-links">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Hero Section with Parallax -->
+  <section class="hero-section">
+    <div class="parallax-container">
+      <div class="parallax-layer sky" data-speed="0.1"></div>
+      <div class="parallax-layer hills" data-speed="0.2"></div>
+      <div class="parallax-layer field" data-speed="0.3"></div>
+      <div class="parallax-layer crops" data-speed="0.4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="container">
+        <div class="badge">Empowering Farmers</div>
+        <h1 class="hero-title">Smart Farming Solutions for Modern Agriculture</h1>
+        <p class="hero-description">Access resources, information, and services to enhance your farming operations and
+          increase productivity.</p>
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="about.html" class="btn btn-ghost btn-lg">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Features Section with 3D Tilt Cards -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <a href="market-news.html" class="tilt-card">
+          <div class="card-content">
+            <div class="icon-container">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Market News</h3>
+            <img src="market.jpg" alt="Market News" class="card-image">
+            <p>Get the latest updates on crop prices, weather conditions, and agricultural policies.</p>
+          </div>
+        </a>
+
+        <a href="loans.html" class="tilt-card">
+          <div class="card-content">
+            <div class="icon-container">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <h3>Loan Assistance</h3>
+            <img src="loans.jpg" alt="Loan Assistance" class="card-image">
+            <p>Apply for agricultural loans with competitive rates tailored to your farming needs.</p>
+          </div>
+        </a>
+
+        <a href="subscription.html" class="tilt-card">
+          <div class="card-content">
+            <div class="icon-container">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Crop Plans</h3>
+            <img src="plans.jpg" alt="Crop Plans" class="card-image">
+            <p>Get personalized crop plans with weather advisories, seed recommendations, and more.</p>
+          </div>
+        </a>
+
+        <a href="equipment.html" class="tilt-card">
+          <div class="card-content">
+            <div class="icon-container">
+              <i class="fas fa-tractor"></i>
+            </div>
+            <h3>Equipment Rental</h3>
+            <img src="equipment.jpg" alt="Equipment Rental" class="card-image">
+            <p>Browse and rent farming equipment and hire seasonal workers for your agricultural needs.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription Plans Preview -->
+  <section class="plans-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Subscription Plans</h2>
+        <p>Choose a plan tailored to your specific crops and farming needs</p>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-header">
+            <h3>Basic Plan</h3>
+            <div class="price">₹4,999<span class="billing-period">/month</span></div>
+          </div>
+          <div class="plan-features">
+            <ul>
+              <li><i class="fas fa-cloud"></i> <span>Weekly weather advisories</span></li>
+              <li><i class="fas fa-leaf"></i> <span>Basic seed recommendations</span></li>
+              <li><i class="fas fa-calendar"></i> <span>Monthly progress tracking</span></li>
+              <li><i class="fas fa-envelope"></i> <span>Email support</span></li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <a href="subscription.html?from=index&plan=basic" class="btn btn-primary btn-block">Select Plan</a>
+          </div>
+        </div>
+
+        <div class="plan-card popular">
+          <div class="plan-header">
+            <div class="plan-label">
+              <h3>Gold Plan</h3>
+              <span class="badge">Popular</span>
+            </div>
+            <div class="price">₹7,999<span class="billing-period">/month</span></div>
+          </div>
+          <div class="plan-features">
+            <ul>
+              <li><i class="fas fa-cloud"></i> <span>Hyperlocal weather alerts (6x daily)</span></li>
+              <li><i class="fas fa-flask"></i> <span>Soil health analysis</span></li>
+              <li><i class="fas fa-seedling"></i> <span>Crop-specific fertilizer recommendations</span></li>
+              <li><i class="fab fa-whatsapp"></i> <span>WhatsApp priority support (12h response)</span></li>
+              <li><i class="fas fa-chart-line"></i> <span>Market price trends</span></li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <a href="subscription.html?from=index&plan=gold" class="btn btn-primary btn-block">Select Plan</a>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-header">
+            <h3>Premium Plan</h3>
+            <div class="price">₹11,999<span class="billing-period">/month</span></div>
+          </div>
+          <div class="plan-features">
+            <ul>
+              <li><i class="fas fa-cloud"></i> <span>Real-time weather alerts</span></li>
+              <li><i class="fas fa-flask"></i> <span>Comprehensive soil and water analysis</span></li>
+              <li><i class="fas fa-user-tie"></i> <span>Personalized crop advisor</span></li>
+              <li><i class="fas fa-phone"></i> <span>24/7 phone support</span></li>
+              <li><i class="fas fa-chart-line"></i> <span>Market price predictions</span></li>
+              <li><i class="fas fa-file-invoice-dollar"></i> <span>Government scheme alerts</span></li>
+              <li><i class="fas fa-graduation-cap"></i> <span>Free training workshops</span></li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <a href="subscription.html?from=index&plan=premium" class="btn btn-primary btn-block">Select Plan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="plans-footer">
+        <a href="subscription.html" class="btn btn-primary">View All Plans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to transform your farming operations?</h2>
+        <p>Join thousands of farmers who are already using AgroAssist to increase efficiency and profitability.</p>
+        <div class="cta-buttons">
+          <a href="signup.html" class="btn btn-primary btn-lg">Get Started Today</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Contact Our Team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+            <span>AgroAssist</span>
+          </div>
+          <p>Empowering farmers with technology, information, and resources to enhance productivity and sustainability.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="equipment.html">Equipment Rental</a></li>
+            <li><a href="loans.html">Loan Assistance</a></li>
+            <li><a href="subscription.html">Crop Plans</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="insurance.html">Insurance Assistance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="weather.html">Weather Forecasts</a></li>
+            <li><a href="community.html">Community Forum</a></li>
+            <li><a href="library.html">Resource Library</a></li>
+            <li><a href="training.html">Training & Workshops</a></li>
+            <li><a href="suppliers.html">Local Suppliers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Agriculture Road, Farmington, Rural State 54321</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@agroassist.com">info@agroassist.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 AgroAssist. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+i 
+
+  <script>
+    (function () { if (!window.chatbase || window.chatbase("getState") !== "initialized") { window.chatbase = (...arguments) => { if (!window.chatbase.q) { window.chatbase.q = [] } window.chatbase.q.push(arguments) }; window.chatbase = new Proxy(window.chatbase, { get(target, prop) { if (prop === "q") { return target.q } return (...args) => target(prop, ...args) } }) } const onLoad = function () { const script = document.createElement("script"); script.src = "https://www.chatbase.co/embed.min.js"; script.id = "BLH12zpgz1ZI0ci4k3dux"; script.domain = "www.chatbase.co"; document.body.appendChild(script) }; if (document.readyState === "complete") { onLoad() } else { window.addEventListener("load", onLoad) } })();
+  </script>
+</body>
+
+</html>

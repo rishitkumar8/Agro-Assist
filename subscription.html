@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAssist - Subscription Plans</title>
+    <link rel="stylesheet" href="sub.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="market-news.html">Market News</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html">Weather Forecasts</a></li>
+              <li><a href="community.html">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+              
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+
+
+    <!-- Plans Section -->
+    <section class="plans-section">
+        <h2>Choose Your Plan</h2>
+        <div class="plans-grid">
+            <!-- Basic Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>Basic Plan</h3>
+                    <p>For small-scale farmers</p>
+                    <div class="price">₹4,999</div>
+                    <span class="price-period">per year</span>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-check"></i>Access to Latest Market News</li>
+                        <li><i class="fas fa-seedling"></i>Crop Selection Recommendations</li>
+                        <li><i class="fas fa-cloud-sun"></i>Weekly Weather Forecasting</li>
+                        <li><i class="fas fa-users"></i>Access to Community Forum</li>
+                        <li><i class="fas fa-graduation-cap"></i>Limited Training and Workshops</li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <button class="btn btn-primary" data-plan="basic">Select Basic Plan</button>
+                </div>
+            </div>
+
+            <!-- Gold Plan -->
+            <div class="plan-card featured">
+                <div class="ribbon">Popular</div>
+                <div class="plan-header">
+                    <h3>Gold Plan</h3>
+                    <p>For medium-scale farmers</p>
+                    <div class="price">₹7,999</div>
+                    <span class="price-period">per year</span>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-check"></i>Access to Latest Market News</li>
+                        <li><i class="fas fa-seedling"></i>Crop Selection Recommendations</li>
+                        <li><i class="fas fa-leaf"></i>Customized Crop Plans</li>
+                        <li><i class="fas fa-cloud-sun"></i>Daily Weather Forecasting</li>
+                        <li><i class="fas fa-bug"></i>Integrated Pest Management Tools</li>
+                        <li><i class="fas fa-flask"></i>Basic Soil Health Monitoring</li>
+                        <li><i class="fas fa-users"></i>Access to Community Forum</li>
+                        <li><i class="fas fa-graduation-cap"></i>Limited Training and Workshops</li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <button class="btn btn-primary" data-plan="gold">Select Gold Plan</button>
+                </div>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>Premium Plan</h3>
+                    <p>For large-scale farmers</p>
+                    <div class="price">₹11,999</div>
+                    <span class="price-period">per year</span>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-check"></i>All Gold Plan Features</li>
+                        <li><i class="fas fa-cloud-sun-rain"></i>Real-time Weather Monitoring</li>
+                        <li><i class="fas fa-microscope"></i>Advanced Soil Health Monitoring</li>
+                        <li><i class="fas fa-graduation-cap"></i>Unlimited Training and Workshops</li>
+                        <li><i class="fas fa-chart-line"></i>Financial Planning Tools</li>
+                        <li><i class="fas fa-leaf"></i>Sustainability Tracker</li>
+                        <li><i class="fas fa-sync"></i>Crop Rotation Planner</li>
+                        <li><i class="fas fa-headset"></i>24/7 Priority Support</li>
+                    </ul>
+                </div>
+                <div class="plan-footer">
+                    <button class="btn btn-primary" data-plan="premium">Select Premium Plan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Plans Include Section -->
+        <div class="all-plans">
+            <h3>All Plans Include</h3>
+            <div class="included-features">
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile App Access</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <span>Basic Community Features</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="subscription.js"></script>
+</body>
+</html>

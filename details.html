@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Details - Agricultural Library</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-green-50">
+    <!-- Navigation -->
+    <nav class="navbar bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="logo text-3xl font-bold text-green-600 hover:text-green-700 transition-colors">
+                <i class="fas fa-leaf mr-2"></i>AgriLibrary
+            </div>
+            <div class="nav-links hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-green-600 transition-colors">Home</a>
+                <a href="resources.html" class="hover:text-green-600 transition-colors">Resources</a>
+                <a href="#" class="hover:text-green-600 transition-colors">About</a>
+                <a href="#" class="hover:text-green-600 transition-colors">Contact</a>
+            </div>
+            <div class="auth-buttons space-x-4">
+                <a href="#" class="btn btn-outline">Login</a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resource Details -->
+    <div class="container mx-auto px-4 py-12">
+        <!-- Breadcrumb -->
+        <div class="flex items-center text-sm text-gray-600 mb-8">
+            <a href="index.html" class="hover:text-green-600">Home</a>
+            <i class="fas fa-chevron-right mx-2"></i>
+            <a href="resources.html" class="hover:text-green-600">Resources</a>
+            <i class="fas fa-chevron-right mx-2"></i>
+            <span class="text-green-600">Sustainable Farming Guide</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Main Content -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="relative h-96">
+                        <img src="https://images.pexels.com/photos/2132250/pexels-photo-2132250.jpeg" 
+                             alt="Sustainable Farming Guide" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm">
+                            Guide
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h1 class="text-3xl font-bold mb-4">Sustainable Farming Guide</h1>
+                        <div class="flex items-center text-gray-600 mb-6">
+                            <span class="mr-4"><i class="far fa-clock mr-2"></i>15 min read</span>
+                            <span class="mr-4"><i class="far fa-calendar mr-2"></i>Updated: April 2024</span>
+                            <span><i class="far fa-eye mr-2"></i>1.2k views</span>
+                        </div>
+                        <div class="prose max-w-none">
+                            <p class="text-gray-600 mb-6">
+                                This comprehensive guide covers everything you need to know about sustainable farming practices. 
+                                Learn about soil health, crop rotation, water conservation, and more.
+                            </p>
+                            <h2 class="text-2xl font-semibold mb-4">Table of Contents</h2>
+                            <ul class="list-disc list-inside mb-6 text-gray-600">
+                                <li class="mb-2">Introduction to Sustainable Farming</li>
+                                <li class="mb-2">Soil Health Management</li>
+                                <li class="mb-2">Water Conservation Techniques</li>
+                                <li class="mb-2">Crop Rotation Strategies</li>
+                                <li class="mb-2">Pest Management</li>
+                                <li class="mb-2">Sustainable Equipment</li>
+                            </ul>
+                            <h2 class="text-2xl font-semibold mb-4">Key Takeaways</h2>
+                            <div class="bg-green-50 p-6 rounded-lg mb-6">
+                                <ul class="space-y-3 text-gray-700">
+                                    <li><i class="fas fa-check text-green-500 mr-2"></i>Understanding sustainable farming principles</li>
+                                    <li><i class="fas fa-check text-green-500 mr-2"></i>Implementing effective soil management</li>
+                                    <li><i class="fas fa-check text-green-500 mr-2"></i>Optimizing water usage</li>
+                                    <li><i class="fas fa-check text-green-500 mr-2"></i>Planning crop rotations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Download Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                    <h3 class="text-xl font-semibold mb-4">Resource Information</h3>
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-file-pdf text-red-500 mr-3 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Format</p>
+                                <p class="font-medium">PDF Document</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-download text-green-500 mr-3 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Size</p>
+                                <p class="font-medium">2.5 MB</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-language text-blue-500 mr-3 text-2xl"></i>
+                            <div>
+                                <p class="text-sm text-gray-600">Language</p>
+                                <p class="font-medium">English</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-full mb-3">
+                        <i class="fas fa-download mr-2"></i>Download PDF
+                    </button>
+                    <button class="btn btn-outline w-full">
+                        <i class="far fa-bookmark mr-2"></i>Save for Later
+                    </button>
+                </div>
+
+                <!-- Related Resources -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">Related Resources</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="block hover:bg-green-50 p-3 rounded-lg transition-colors">
+                            <h4 class="font-medium mb-1">Organic Farming Basics</h4>
+                            <p class="text-sm text-gray-600">Introduction to organic farming methods</p>
+                        </a>
+                        <a href="#" class="block hover:bg-green-50 p-3 rounded-lg transition-colors">
+                            <h4 class="font-medium mb-1">Soil Testing Guide</h4>
+                            <p class="text-sm text-gray-600">Learn about soil analysis techniques</p>
+                        </a>
+                        <a href="#" class="block hover:bg-green-50 p-3 rounded-lg transition-colors">
+                            <h4 class="font-medium mb-1">Water Management</h4>
+                            <p class="text-sm text-gray-600">Efficient irrigation systems</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="footer-grid grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Resources</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Farming Guides</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Research Papers</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Tools</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition-colors">Videos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-envelope mr-2"></i> info@agrilibrary.com</li>
+                        <li><i class="fas fa-phone mr-2"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> 123 Farm Street, Country</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="text-xl font-semibold mb-4">Follow Us</h3>
+                    <div class="social-links flex space-x-4">
+                        <a href="#" class="hover:text-green-400 transition-colors"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="hover:text-green-400 transition-colors"><i class="fab fa-twitter text-2xl"></i></a>
+                        <a href="#" class="hover:text-green-400 transition-colors"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-green-400 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2024 Agricultural Resource Library. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="resources.js"></script>
+</body>
+</html>

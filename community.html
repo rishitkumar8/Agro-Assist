@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroAssist - Community Forum</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="community.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="marketplace.html">Marketplace</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle active">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html">Weather Forecasts</a></li>
+              <li><a href="community.html" class="active">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="equipment.html">Equipment Rental</a></li>
+      <li><a href="loans.html">Loan Assistance</a></li>
+      <li><a href="subscription.html">Crop Plans</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="weather.html">Weather</a></li>
+      <li><a href="community.html" class="active">Community</a></li>
+      <li><a href="library.html">Resource Library</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="auth-links">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Community Hero Section -->
+  <section class="community-hero">
+    <div class="container">
+      <div class="community-hero-content">
+        <h1>Community Forum</h1>
+        <p>Connect with fellow farmers, share knowledge, and get advice from experts</p>
+        <div class="hero-buttons">
+          <a href="#discussion-board" class="btn btn-primary btn-lg">Join Discussions</a>
+          <a href="#ask-question" class="btn btn-outline btn-lg">Ask a Question</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Stats -->
+  <section class="community-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-number" id="memberCount">12,458</div>
+          <div class="stat-label">Community Members</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="stat-number" id="discussionCount">3,275</div>
+          <div class="stat-label">Discussions</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div class="stat-number" id="solutionCount">8,942</div>
+          <div class="stat-label">Solutions Shared</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <div class="stat-number" id="expertCount">124</div>
+          <div class="stat-label">Verified Experts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discussion Board -->
+  <section id="discussion-board" class="discussion-board">
+    <div class="container">
+      <div class="board-container">
+        <div class="board-header">
+          <h2>Discussion Board</h2>
+          <div class="board-actions">
+            <div class="search-container">
+              <input type="text" id="searchDiscussions" placeholder="Search discussions...">
+              <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="filter-container">
+              <select id="categoryFilter" class="filter-select">
+                <option value="all">All Categories</option>
+                <option value="crop-management">Crop Management</option>
+                <option value="pest-control">Pest Control</option>
+                <option value="soil-health">Soil Health</option>
+                <option value="equipment">Equipment</option>
+                <option value="market-trends">Market Trends</option>
+                <option value="weather">Weather</option>
+                <option value="general">General Discussion</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="newDiscussionBtn">New Discussion</button>
+          </div>
+        </div>
+        
+        <div class="discussion-list" id="discussionList">
+          <!-- Discussion items will be dynamically populated here -->
+          <div class="discussion-item">
+            <div class="discussion-votes">
+              <button class="vote-btn upvote"><i class="fas fa-chevron-up"></i></button>
+              <span class="vote-count">42</span>
+              <button class="vote-btn downvote"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="discussion-content">
+              <div class="discussion-header">
+                <h3><a href="#" class="discussion-title">Best practices for organic pest control in rice cultivation</a></h3>
+                <div class="discussion-tags">
+                  <span class="tag">Pest Control</span>
+                  <span class="tag">Organic Farming</span>
+                  <span class="tag">Rice</span>
+                </div>
+              </div>
+              <div class="discussion-meta">
+                <div class="author">
+                  <img src="/placeholder.svg?height=30&width=30" alt="User Avatar" class="author-avatar">
+                  <span class="author-name">Rajesh Kumar</span>
+                  <span class="author-badge expert">Expert</span>
+                </div>
+                <div class="discussion-stats">
+                  <span><i class="fas fa-comment"></i> 28 replies</span>
+                  <span><i class="fas fa-eye"></i> 342 views</span>
+                  <span><i class="fas fa-clock"></i> 2 days ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="discussion-item">
+            <div class="discussion-votes">
+              <button class="vote-btn upvote"><i class="fas fa-chevron-up"></i></button>
+              <span class="vote-count">36</span>
+              <button class="vote-btn downvote"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="discussion-content">
+              <div class="discussion-header">
+                <h3><a href="#" class="discussion-title">How to prepare for the upcoming monsoon season?</a></h3>
+                <div class="discussion-tags">
+                  <span class="tag">Weather</span>
+                  <span class="tag">Monsoon</span>
+                  <span class="tag">Preparation</span>
+                </div>
+              </div>
+              <div class="discussion-meta">
+                <div class="author">
+                  <img src="/placeholder.svg?height=30&width=30" alt="User Avatar" class="author-avatar">
+                  <span class="author-name">Priya Sharma</span>
+                </div>
+                <div class="discussion-stats">
+                  <span><i class="fas fa-comment"></i> 45 replies</span>
+                  <span><i class="fas fa-eye"></i> 512 views</span>
+                  <span><i class="fas fa-clock"></i> 3 days ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="discussion-item">
+            <div class="discussion-votes">
+              <button class="vote-btn upvote"><i class="fas fa-chevron-up"></i></button>
+              <span class="vote-count">29</span>
+              <button class="vote-btn downvote"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="discussion-content">
+              <div class="discussion-header">
+                <h3><a href="#" class="discussion-title">Recommendations for soil testing services in Maharashtra</a></h3>
+                <div class="discussion-tags">
+                  <span class="tag">Soil Health</span>
+                  <span class="tag">Testing</span>
+                  <span class="tag">Maharashtra</span>
+                </div>
+              </div>
+              <div class="discussion-meta">
+                <div class="author">
+                  <img src="/placeholder.svg?height=30&width=30" alt="User Avatar" class="author-avatar">
+                  <span class="author-name">Amit Patel</span>
+                </div>
+                <div class="discussion-stats">
+                  <span><i class="fas fa-comment"></i> 19 replies</span>
+                  <span><i class="fas fa-eye"></i> 287 views</span>
+                  <span><i class="fas fa-clock"></i> 5 days ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="discussion-item">
+            <div class="discussion-votes">
+              <button class="vote-btn upvote"><i class="fas fa-chevron-up"></i></button>
+              <span class="vote-count">24</span>
+              <button class="vote-btn downvote"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="discussion-content">
+              <div class="discussion-header">
+                <h3><a href="#" class="discussion-title">Current market rates for wheat in Punjab</a></h3>
+                <div class="discussion-tags">
+                  <span class="tag">Market Trends</span>
+                  <span class="tag">Wheat</span>
+                  <span class="tag">Punjab</span>
+                </div>
+              </div>
+              <div class="discussion-meta">
+                <div class="author">
+                  <img src="/placeholder.svg?height=30&width=30" alt="User Avatar" class="author-avatar">
+                  <span class="author-name">Gurpreet Singh</span>
+                </div>
+                <div class="discussion-stats">
+                  <span><i class="fas fa-comment"></i> 32 replies</span>
+                  <span><i class="fas fa-eye"></i> 405 views</span>
+                  <span><i class="fas fa-clock"></i> 1 week ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="discussion-item">
+            <div class="discussion-votes">
+              <button class="vote-btn upvote"><i class="fas fa-chevron-up"></i></button>
+              <span class="vote-count">18</span>
+              <button class="vote-btn downvote"><i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="discussion-content">
+              <div class="discussion-header">
+                <h3><a href="#" class="discussion-title">Experience with the new XYZ tractor model?</a></h3>
+                <div class="discussion-tags">
+                  <span class="tag">Equipment</span>
+                  <span class="tag">Tractors</span>
+                  <span class="tag">Reviews</span>
+                </div>
+              </div>
+              <div class="discussion-meta">
+                <div class="author">
+                  <img src="/placeholder.svg?height=30&width=30" alt="User Avatar" class="author-avatar">
+                  <span class="author-name">Suresh Reddy</span>
+                </div>
+                <div class="discussion-stats">
+                  <span><i class="fas fa-comment"></i> 15 replies</span>
+                  <span><i class="fas fa-eye"></i> 210 views</span>
+                  <span><i class="fas fa-clock"></i> 1 week ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="pagination">
+          <button class="pagination-btn prev"><i class="fas fa-chevron-left"></i></button>
+          <div class="page-numbers">
+            <button class="page-number active">1</button>
+            <button class="page-number">2</button>
+            <button class="page-number">3</button>
+            <span class="page-ellipsis">...</span>
+            <button class="page-number">12</button>
+          </div>
+          <button class="pagination-btn next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ask Question Section -->
+  <section id="ask-question" class="ask-question-section" data-subscription-required="basic">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ask a Question</h2>
+        <p>Get answers from our community of farmers and agricultural experts</p>
+      </div>
+      
+      <div class="question-form-container">
+        <form id="questionForm" class="question-form">
+          <div class="form-group">
+            <label for="questionTitle">Question Title</label>
+            <input type="text" id="questionTitle" placeholder="Be specific and imagine you're asking another person" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="questionDetails">Details</label>
+            <textarea id="questionDetails" rows="6" placeholder="Include all the information someone would need to answer your question" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="questionCategory">Category</label>
+            <select id="questionCategory" required>
+              <option value="">Select a category</option>
+              <option value="crop-management">Crop Management</option>
+              <option value="pest-control">Pest Control</option>
+              <option value="soil-health">Soil Health</option>
+              <option value="equipment">Equipment</option>
+              <option value="market-trends">Market Trends</option>
+              <option value="weather">Weather</option>
+              <option value="general">General Discussion</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="questionTags">Tags</label>
+            <input type="text" id="questionTags" placeholder="Add up to 5 tags to describe what your question is about (comma separated)">
+            <div class="tags-hint">Example: organic farming, rice, fertilizers</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Attachments (Optional)</label>
+            <div class="file-upload">
+              <input type="file" id="questionAttachments" multiple>
+              <label for="questionAttachments" class="file-upload-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Choose files or drag & drop</span>
+              </label>
+              <div class="file-list" id="fileList"></div>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">Post Your Question</button>
+            <button type="button" class="btn btn-outline btn-lg">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Experts -->
+  <section class="featured-experts">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Experts</h2>
+        <p>Get advice from verified agricultural specialists</p>
+      </div>
+      
+      <div class="experts-grid">
+        <div class="expert-card">
+          <div class="expert-avatar">
+            <img src="/placeholder.svg?height=120&width=120" alt="Expert Avatar">
+            <div class="expert-badge"><i class="fas fa-check"></i></div>
+          </div>
+          <h3 class="expert-name">Dr. Rajesh Kumar</h3>
+          <p class="expert-title">Agricultural Scientist</p>
+          <p class="expert-specialty">Specializes in Sustainable Farming</p>
+          <div class="expert-stats">
+            <div class="stat">
+              <span class="stat-value">142</span>
+              <span class="stat-label">Answers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">98%</span>
+              <span class="stat-label">Helpful</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline btn-block">View Profile</a>
+        </div>
+        
+        <div class="expert-card">
+          <div class="expert-avatar">
+            <img src="/placeholder.svg?height=120&width=120" alt="Expert Avatar">
+            <div class="expert-badge"><i class="fas fa-check"></i></div>
+          </div>
+          <h3 class="expert-name">Dr. Priya Sharma</h3>
+          <p class="expert-title">Soil Scientist</p>
+          <p class="expert-specialty">Specializes in Soil Health & Fertility</p>
+          <div class="expert-stats">
+            <div class="stat">
+              <span class="stat-value">98</span>
+              <span class="stat-label">Answers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">95%</span>
+              <span class="stat-label">Helpful</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline btn-block">View Profile</a>
+        </div>
+        
+        <div class="expert-card">
+          <div class="expert-avatar">
+            <img src="/placeholder.svg?height=120&width=120" alt="Expert Avatar">
+            <div class="expert-badge"><i class="fas fa-check"></i></div>
+          </div>
+          <h3 class="expert-name">Dr. Amit Patel</h3>
+          <p class="expert-title">Agricultural Economist</p>
+          <p class="expert-specialty">Specializes in Market Trends</p>
+          <div class="expert-stats">
+            <div class="stat">
+              <span class="stat-value">124</span>
+              <span class="stat-label">Answers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">97%</span>
+              <span class="stat-label">Helpful</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline btn-block">View Profile</a>
+        </div>
+        
+        <div class="expert-card">
+          <div class="expert-avatar">
+            <img src="/placeholder.svg?height=120&width=120" alt="Expert Avatar">
+            <div class="expert-badge"><i class="fas fa-check"></i></div>
+          </div>
+          <h3 class="expert-name">Dr. Sunita Reddy</h3>
+          <p class="expert-title">Plant Pathologist</p>
+          <p class="expert-specialty">Specializes in Pest & Disease Control</p>
+          <div class="expert-stats">
+            <div class="stat">
+              <span class="stat-value">156</span>
+              <span class="stat-label">Answers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">99%</span>
+              <span class="stat-label">Helpful</span>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline btn-block">View Profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Guidelines -->
+  <section class="community-guidelines">
+    <div class="container">
+      <div class="guidelines-container">
+        <div class="guidelines-header">
+          <h2>Community Guidelines</h2>
+          <p>Please follow these guidelines to ensure a helpful and respectful community</p>
+        </div>
+        
+        <div class="guidelines-grid">
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>Be Respectful</h3>
+            <p>Treat others with respect. No personal attacks, harassment, or hate speech.</p>
+          </div>
+          
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3>Be Helpful</h3>
+            <p>Share your knowledge and experience to help others. Provide constructive feedback.</p>
+          </div>
+          
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Be Accurate</h3>
+            <p>Share information that is accurate and reliable. Cite sources when possible.</p>
+          </div>
+          
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Protect Privacy</h3>
+            <p>Do not share personal information about yourself or others.</p>
+          </div>
+          
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-ad"></i>
+            </div>
+            <h3>No Spam</h3>
+            <p>Do not post promotional content, advertisements, or irrelevant links.</p>
+          </div>
+          
+          <div class="guideline-item">
+            <div class="guideline-icon">
+              <i class="fas fa-flag"></i>
+            </div>
+            <h3>Report Issues</h3>
+            <p>Report inappropriate content or behavior to help maintain a positive community.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="/placeholder.svg?height=40&width=40" alt="AgroAssist Logo" class="logo-img">
+            <span>AgroAssist</span>
+          </div>
+          <p>Empowering farmers with technology, information, and resources to enhance productivity and sustainability.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="equipment.html">Equipment Rental</a></li>
+            <li><a href="loans.html">Loan Assistance</a></li>
+            <li><a href="subscription.html">Crop Plans</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="insurance.html">Insurance Assistance</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="weather.html">Weather Forecasts</a></li>
+            <li><a href="community.html">Community Forum</a></li>
+            <li><a href="library.html">Resource Library</a></li>
+            <li><a href="training.html">Training & Workshops</a></li>
+            <li><a href="suppliers.html">Local Suppliers</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Agriculture Road, Farmington, Rural State 54321</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@agroassist.com">info@agroassist.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2025 AgroAssist. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- New Discussion Modal -->
+  <div class="modal" id="newDiscussionModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Start a New Discussion</h3>
+        <button class="close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="newDiscussionForm">
+          <div class="form-group">
+            <label for="discussionTitle">Title</label>
+            <input type="text" id="discussionTitle" placeholder="Be specific and clear" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="discussionContent">Content</label>
+            <textarea id="discussionContent" rows="6" placeholder="Provide all relevant details" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="discussionCategory">Category</label>
+            <select id="discussionCategory" required>
+              <option value="">Select a category</option>
+              <option value="crop-management">Crop Management</option>
+              <option value="pest-control">Pest Control</option>
+              <option value="soil-health">Soil Health</option>
+              <option value="equipment">Equipment</option>
+              <option value="market-trends">Market Trends</option>
+              <option value="weather">Weather</option>
+              <option value="general">General Discussion</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="discussionTags">Tags</label>
+            <input type="text" id="discussionTags" placeholder="Add up to 5 tags (comma separated)">
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Post Discussion</button>
+            <button type="button" class="btn btn-outline" id="cancelDiscussion">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="community.js"></script>
+</body>
+</html>

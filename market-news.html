@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market News - AgroAssist</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4CAF50;
+      --secondary-color: #2E7D32;
+      --accent-color: #8BC34A;
+      --text-color: #333;
+      --light-bg: #f9f9f9;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      /* background-image: "market.jpg"; */
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      background-color: var(--light-bg);
+      margin: 0;
+      padding: 0;
+    }
+    
+    header {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin: 0;
+    }
+    
+    nav.desktop-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    
+    nav.desktop-nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    nav.desktop-nav a:hover, nav.desktop-nav a.active {
+      color: var(--primary-color);
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      box-shadow: var(--card-shadow);
+      border-radius: 8px;
+      padding: 10px 0;
+      min-width: 200px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      z-index: 10;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-menu li {
+      padding: 0;
+    }
+    
+    .dropdown-menu a {
+      padding: 8px 20px;
+      display: block;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: rgba(76, 175, 80, 0.1);
+    }
+    
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+    
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
+    
+    .btn-outline:hover {
+      background-color: rgba(76, 175, 80, 0.1);
+    }
+    
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+    
+    .mobile-menu {
+      display: none;
+    }
+    
+    .page-header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .market-section {
+      padding: 60px 0;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    
+    .section-header p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .graph-container {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .graph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .graph-header h3 {
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      margin: 0;
+    }
+    
+    .refresh-timer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .graph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 20px;
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+    
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 60px 0 20px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: var(--accent-color);
+    }
+    
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .footer-logo span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    
+    .footer-col p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      opacity: 0.8;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      transition: all 0.3s;
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+    
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-col ul a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: all 0.3s;
+    }
+    
+    .footer-col ul a:hover {
+      opacity: 1;
+      color: var(--accent-color);
+      padding-left: 5px;
+    }
+    
+    .contact-info li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    
+    .contact-info i {
+      margin-top: 5px;
+      color: var(--accent-color);
+    }
+    
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .footer-bottom p {
+      margin: 0;
+      opacity: 0.7;
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    
+    .footer-links a:hover {
+      opacity: 1;
+    }
+    
+    @media (max-width: 992px) {
+      nav.desktop-nav, .auth-buttons {
+        display: none;
+      }
+      
+      .mobile-menu-toggle {
+        display: block;
+      }
+      
+      .mobile-menu.active {
+        display: block;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .graph-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="market-news.html">Market News</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html">Weather Forecasts</a></li>
+              <li><a href="community.html">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+              <li><a href="training.html">Training & Workshops</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Market News</h1>
+      <p>Stay updated with the latest market trends, prices, and agricultural commodity information to make informed decisions for your farming business.</p>
+    </div>
+  </section>
+
+  <!-- Market Data Section -->
+  <section class="market-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Agricultural Market Trends</h2>
+        <p>Real-time price trends and market analysis for various agricultural commodities</p>
+      </div>
+
+      <!-- Fruits Market Data -->
+      <div class="graph-container">
+        <div class="graph-header">
+          <h3><i class="fas fa-apple-alt"></i> Fruit Market Prices</h3>
+          <div class="refresh-timer">
+            <i class="fas fa-sync-alt"></i>
+            <span id="fruit-timer">Refreshing in 15s</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="fruitChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Vegetables Market Data -->
+      <div class="graph-container">
+        <div class="graph-header">
+          <h3><i class="fas fa-carrot"></i> Vegetable Market Prices</h3>
+          <div class="refresh-timer">
+            <i class="fas fa-sync-alt"></i>
+            <span id="vegetable-timer">Refreshing in 15s</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="vegetableChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Cereals Market Data -->
+      <div class="graph-container">
+        <div class="graph-header">
+          <h3><i class="fas fa-wheat-awn"></i> Cereal Market Prices</h3>
+          <div class="refresh-timer">
+            <i class="fas fa-sync-alt"></i>
+            <span id="cereal-timer">Refreshing in 15s</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="cerealChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Detailed Market Analysis -->
+      <div class="graph-grid">
+        <!-- Fruit Price Trends -->
+        <div class="graph-container">
+          <div class="graph-header">
+            <h3>Fruit Price Trends (Last 7 Days)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="fruitTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Vegetable Price Trends -->
+        <div class="graph-container">
+          <div class="graph-header">
+            <h3>Vegetable Price Trends (Last 7 Days)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="vegetableTrendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Cereal Price Trends -->
+        <div class="graph-container">
+          <div class="graph-header">
+            <h3>Cereal Price Trends (Last 7 Days)</h3>
+          </div>
+          <div class="chart-container">
+            <canvas id="cerealTrendChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="/placeholder.svg?height=40&width=40" alt="AgroAssist Logo" class="logo-img">
+            <span>AgroAssist</span>
+          </div>
+          <p>Empowering farmers with technology, information, and resources to enhance productivity and sustainability.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="equipment.html">Equipment Rental</a></li>
+            <li><a href="loans.html">Loan Assistance</a></li>
+            <li><a href="subscription.html">Crop Plans</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="insurance.html">Insurance Assistance</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="weather.html">Weather Forecasts</a></li>
+            <li><a href="community.html">Community Forum</a></li>
+            <li><a href="library.html">Resource Library</a></li>
+            <li><a href="training.html">Training & Workshops</a></li>
+            <li><a href="suppliers.html">Local Suppliers</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Agriculture Road, Farmington, Rural State 54321</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@agroassist.com">info@agroassist.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2025 AgroAssist. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Data for charts
+    const fruits = ['Apple', 'Banana', 'Orange', 'Mango', 'Grapes'];
+    const vegetables = ['Tomato', 'Potato', 'Onion', 'Carrot', 'Cucumber'];
+    const cereals = ['Rice', 'Wheat', 'Corn', 'Barley', 'Oats'];
+    
+    // Chart objects
+    let fruitChart, vegetableChart, cerealChart;
+    let fruitTrendChart, vegetableTrendChart, cerealTrendChart;
+    
+    // Colors for charts
+    const fruitColors = [
+      'rgba(255, 99, 132, 0.7)',
+      'rgba(255, 205, 86, 0.7)',
+      'rgba(255, 159, 64, 0.7)',
+      'rgba(75, 192, 192, 0.7)',
+      'rgba(153, 102, 255, 0.7)'
+    ];
+    
+    const vegetableColors = [
+      'rgba(75, 192, 192, 0.7)',
+      'rgba(153, 102, 255, 0.7)',
+      'rgba(255, 159, 64, 0.7)',
+      'rgba(255, 99, 132, 0.7)',
+      'rgba(54, 162, 235, 0.7)'
+    ];
+    
+    const cerealColors = [
+      'rgba(255, 205, 86, 0.7)',
+      'rgba(54, 162, 235, 0.7)',
+      'rgba(255, 99, 132, 0.7)',
+      'rgba(75, 192, 192, 0.7)',
+      'rgba(153, 102, 255, 0.7)'
+    ];
+    
+    // Generate random price data
+    function generateRandomPrices(min, max, count) {
+      return Array.from({ length: count }, () => Math.floor(Math.random() * (max - min + 1)) + min);
+    }
+    
+    // Generate random trend data for the past 7 days
+    function generateTrendData(items, minPrice, maxPrice) {
+      const days = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+      const datasets = items.map((item, index) => {
+        const data = generateRandomPrices(minPrice, maxPrice, 7);
+        return {
+          label: item,
+          data: data,
+          borderColor: index < 5 ? 
+            [fruitColors, vegetableColors, cerealColors][Math.floor(index / 5)][index % 5].replace('0.7', '1') : 
+            `hsl(${Math.random() * 360}, 70%, 50%)`,
+          backgroundColor: 'transparent',
+          tension: 0.4
+        };
+      });
+      
+      return {
+        labels: days,
+        datasets: datasets
+      };
+    }
+    
+    // Create bar chart
+    function createBarChart(ctx, labels, data, colors, title) {
+      return new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Price (₹/kg)',
+            data: data,
+            backgroundColor: colors,
+            borderColor: colors.map(color => color.replace('0.7', '1')),
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            title: {
+              display: true,
+              text: title,
+              font: {
+                size: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `₹${context.raw}/kg`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Price (₹/kg)'
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    // Create line chart for trends
+    function createLineChart(ctx, data, title) {
+      return new Chart(ctx, {
+        type: 'line',
+        data: data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: title,
+              font: {
+                size: 16
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `${context.dataset.label}: ₹${context.raw}/kg`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Price (₹/kg)'
+              }
+            }
+          }
+        }
+      });
+    }
+    
+    // Update chart data
+    function updateChartData(chart, newData, newLabels = null) {
+      chart.data.datasets[0].data = newData;
+      if (newLabels) {
+        chart.data.labels = newLabels;
+      }
+      chart.update();
+    }
+    
+    // Update trend chart data
+    function updateTrendChartData(chart, items, minPrice, maxPrice) {
+      const trendData = generateTrendData(items, minPrice, maxPrice);
+      chart.data = trendData;
+      chart.update();
+    }
+    
+    // Initialize all charts
+    function initCharts() {
+      // Bar charts for current prices
+      const fruitCtx = document.getElementById('fruitChart').getContext('2d');
+      const vegetableCtx = document.getElementById('vegetableChart').getContext('2d');
+      const cerealCtx = document.getElementById('cerealChart').getContext('2d');
+      
+      // Line charts for trends
+      const fruitTrendCtx = document.getElementById('fruitTrendChart').getContext('2d');
+      const vegetableTrendCtx = document.getElementById('vegetableTrendChart').getContext('2d');
+      const cerealTrendCtx = document.getElementById('cerealTrendChart').getContext('2d');
+      
+      // Generate initial data
+      const fruitPrices = generateRandomPrices(50, 200, 5);
+      const vegetablePrices = generateRandomPrices(20, 100, 5);
+      const cerealPrices = generateRandomPrices(30, 150, 5);
+      
+      // Create bar charts
+      fruitChart = createBarChart(fruitCtx, fruits, fruitPrices, fruitColors, 'Current Fruit Prices');
+      vegetableChart = createBarChart(vegetableCtx, vegetables, vegetablePrices, vegetableColors, 'Current Vegetable Prices');
+      cerealChart = createBarChart(cerealCtx, cereals, cerealPrices, cerealColors, 'Current Cereal Prices');
+      
+      // Create trend charts
+      const fruitTrendData = generateTrendData(fruits, 50, 200);
+      const vegetableTrendData = generateTrendData(vegetables, 20, 100);
+      const cerealTrendData = generateTrendData(cereals, 30, 150);
+      
+      fruitTrendChart = createLineChart(fruitTrendCtx, fruitTrendData, 'Fruit Price Trends');
+      vegetableTrendChart = createLineChart(vegetableTrendCtx, vegetableTrendData, 'Vegetable Price Trends');
+      cerealTrendChart = createLineChart(cerealTrendCtx, cerealTrendData, 'Cereal Price Trends');
+    }
+    
+    // Update all charts with new data
+    function updateAllCharts() {
+      // Update bar charts
+      updateChartData(fruitChart, generateRandomPrices(50, 200, 5));
+      updateChartData(vegetableChart, generateRandomPrices(20, 100, 5));
+      updateChartData(cerealChart, generateRandomPrices(30, 150, 5));
+      
+      // Update trend charts
+      updateTrendChartData(fruitTrendChart, fruits, 50, 200);
+      updateTrendChartData(vegetableTrendChart, vegetables, 20, 100);
+      updateTrendChartData(cerealTrendChart, cereals, 30, 150);
+    }
+    
+    // Timer function to update countdown
+    function updateTimers(seconds) {
+      document.getElementById('fruit-timer').textContent = `Refreshing in ${seconds}s`;
+      document.getElementById('vegetable-timer').textContent = `Refreshing in ${seconds}s`;
+      document.getElementById('cereal-timer').textContent = `Refreshing in ${seconds}s`;
+    }
+    
+    // Initialize charts when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      initCharts();
+      
+      // Set up refresh timer
+      let countdown = 15;
+      updateTimers(countdown);
+      
+      const timerInterval = setInterval(() => {
+        countdown--;
+        updateTimers(countdown);
+        
+        if (countdown <= 0) {
+          updateAllCharts();
+          countdown = 15;
+        }
+      }, 1000);
+    });
+    
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-toggle').addEventListener('click', function() {
+      document.querySelector('.mobile-menu').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

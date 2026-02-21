@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroAssist - Weather Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="weather.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="/placeholder.svg?height=40&width=40" alt="AgroAssist Logo" class="logo-img">
+        <h1>AgroAssist</h1>
+      </div>
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="equipment.html">Equipment Rental</a></li>
+              <li><a href="loans.html">Loan Assistance</a></li>
+              <li><a href="subscription.html">Crop Plans</a></li>
+              <li><a href="market-news.html">Market News</a></li>
+            </ul>
+          </li>
+          <li><a href="subscription.html">Subscription Plans</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle active">Resources <i class="fas fa-chevron-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="weather.html" class="active">Weather Forecasts</a></li>
+              <li><a href="community.html">Community Forum</a></li>
+              <li><a href="library.html">Resource Library</a></li>
+              <li><a href="training.html">Training & Workshops</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </div>
+      <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="equipment.html">Equipment Rental</a></li>
+      <li><a href="loans.html">Loan Assistance</a></li>
+      <li><a href="subscription.html">Crop Plans</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="weather.html" class="active">Weather</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li class="auth-links">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Sign up</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Weather Hero Section -->
+  <section class="weather-hero">
+    <div class="container">
+      <div class="weather-hero-content">
+        <h1>Weather Forecast</h1>
+        <p>Get accurate weather forecasts and agricultural insights for your region</p>
+        
+        <div class="location-search-container">
+          <div class="search-input-wrapper">
+            <input type="text" id="locationSearch" placeholder="Enter your location" class="location-search">
+            <button id="currentLocationBtn" class="location-btn" title="Use current location">
+              <i class="fas fa-map-marker-alt"></i>
+            </button>
+            <button class="search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+          <div id="locationDropdown" class="location-dropdown"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Weather Section -->
+  <section class="current-weather-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Current Weather</h2>
+        <div class="location-display">Mumbai, Maharashtra</div>
+      </div>
+      
+      <div class="current-weather">
+        <!-- Current weather content will be dynamically populated here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Forecast Section -->
+  <section class="forecast-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>7-Day Forecast</h2>
+      </div>
+      
+      <div class="forecast-container">
+        <!-- Forecast content will be dynamically populated here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Crop Recommendations Section -->
+  <section class="crop-recommendations-section" data-subscription-required="basic">
+    <div class="container">
+      <div class="section-header">
+        <h2>Crop Recommendations</h2>
+        <p>Based on weather patterns and soil conditions</p>
+      </div>
+      
+      <div class="crop-recommendations">
+        <!-- Crop recommendations will be dynamically populated here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Weather Alerts Section -->
+  <section class="weather-alerts-section" data-subscription-required="gold">
+    <div class="container">
+      <div class="section-header">
+        <h2>Weather Alerts</h2>
+        <p>Stay informed about extreme weather conditions</p>
+      </div>
+      
+      <div class="weather-alerts">
+        <div class="alert-card">
+          <div class="alert-icon warning">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="alert-content">
+            <h3>Heavy Rainfall Expected</h3>
+            <p>Heavy rainfall is expected in the next 48 hours. Take necessary precautions to protect your crops.</p>
+            <div class="alert-meta">
+              <span class="alert-time">Valid: Jun 15 - Jun 17</span>
+              <span class="alert-severity">Moderate</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="alert-card">
+          <div class="alert-icon info">
+            <i class="fas fa-info-circle"></i>
+          </div>
+          <div class="alert-content">
+            <h3>Temperature Fluctuations</h3>
+            <p>Significant temperature fluctuations expected in the coming week. Consider protective measures for sensitive crops.</p>
+            <div class="alert-meta">
+              <span class="alert-time">Valid: Jun 18 - Jun 22</span>
+              <span class="alert-severity">Low</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seasonal Outlook Section -->
+  <section class="seasonal-outlook-section" data-subscription-required="premium">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seasonal Outlook</h2>
+        <p>Long-term weather predictions for agricultural planning</p>
+      </div>
+      
+      <div class="seasonal-outlook">
+        <div class="season-card">
+          <div class="season-header">
+            <h3>Monsoon Season</h3>
+            <span class="season-period">June - September</span>
+          </div>
+          <div class="season-content">
+            <div class="season-icon">
+              <i class="fas fa-cloud-rain"></i>
+            </div>
+            <div class="season-details">
+              <div class="detail-row">
+                <span>Rainfall:</span>
+                <span>Above Average</span>
+              </div>
+              <div class="detail-row">
+                <span>Temperature:</span>
+                <span>Near Normal</span>
+              </div>
+              <div class="detail-row">
+                <span>Humidity:</span>
+                <span>High (70-90%)</span>
+              </div>
+            </div>
+            <div class="season-recommendations">
+              <h4>Recommendations:</h4>
+              <ul>
+                <li>Prepare drainage systems to prevent waterlogging</li>
+                <li>Consider water-resistant crop varieties</li>
+                <li>Plan for proper storage of harvested crops</li>
+                <li>Monitor for increased pest activity due to high humidity</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="season-card">
+          <div class="season-header">
+            <h3>Winter Season</h3>
+            <span class="season-period">December - February</span>
+          </div>
+          <div class="season-content">
+            <div class="season-icon">
+              <i class="fas fa-snowflake"></i>
+            </div>
+            <div class="season-details">
+              <div class="detail-row">
+                <span>Rainfall:</span>
+                <span>Below Average</span>
+              </div>
+              <div class="detail-row">
+                <span>Temperature:</span>
+                <span>Colder than Normal</span>
+              </div>
+              <div class="detail-row">
+                <span>Humidity:</span>
+                <span>Moderate (40-60%)</span>
+              </div>
+            </div>
+            <div class="season-recommendations">
+              <h4>Recommendations:</h4>
+              <ul>
+                <li>Prepare for frost protection for sensitive crops</li>
+                <li>Consider cold-resistant crop varieties</li>
+                <li>Plan irrigation as rainfall will be limited</li>
+                <li>Monitor soil moisture levels regularly</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weather Resources Section -->
+  <section class="weather-resources-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Weather Resources</h2>
+        <p>Additional tools and information for agricultural weather planning</p>
+      </div>
+      
+      <div class="resources-grid">
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-book"></i>
+          </div>
+          <h3>Weather Guide</h3>
+          <p>Comprehensive guide on understanding weather patterns and their impact on agriculture.</p>
+          <a href="#" class="btn btn-outline">View Guide</a>
+        </div>
+        
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <h3>Tutorial Videos</h3>
+          <p>Learn how to interpret weather forecasts and apply them to your farming decisions.</p>
+          <a href="#" class="btn btn-outline">Watch Videos</a>
+        </div>
+        
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Weather Calculator</h3>
+          <p>Calculate growing degree days, chill hours, and other important agricultural metrics.</p>
+          <a href="#" class="btn btn-outline">Use Calculator</a>
+        </div>
+        
+        <div class="resource-card">
+          <div class="resource-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3>Expert Consultation</h3>
+          <p>Schedule a consultation with our agricultural meteorologists for personalized advice.</p>
+          <a href="#" class="btn btn-outline">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Get Premium Weather Insights</h2>
+        <p>Subscribe to our premium plans for advanced weather forecasts, alerts, and agricultural recommendations.</p>
+        <div class="cta-buttons">
+          <a href="subscription.html" class="btn btn-primary btn-lg">View Subscription Plans</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Contact Our Experts</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="logo.jpg" alt="AgroAssist Logo" class="logo-img">
+            <span>AgroAssist</span>
+          </div>
+          <p>Empowering farmers with technology, information, and resources to enhance productivity and sustainability.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="equipment.html">Equipment Rental</a></li>
+            <li><a href="loans.html">Loan Assistance</a></li>
+            <li><a href="subscription.html">Crop Plans</a></li>
+            <li><a href="marketplace.html">Marketplace</a></li>
+            <li><a href="insurance.html">Insurance Assistance</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="weather.html">Weather Forecasts</a></li>
+            <li><a href="community.html">Community Forum</a></li>
+            <li><a href="library.html">Resource Library</a></li>
+            <li><a href="training.html">Training & Workshops</a></li>
+            <li><a href="suppliers.html">Local Suppliers</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-info">
+            <li>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Agriculture Road, Farmington, Rural State 54321</span>
+            </li>
+            <li>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+1234567890">+1 (234) 567-890</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:info@agroassist.com">info@agroassist.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2025 AgroAssist. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="cookies.html">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="weather.js"></script>
+</body>
+</html>
